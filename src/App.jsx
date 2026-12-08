@@ -124,6 +124,14 @@ function RomanticApp() {
     try {
       const stored = JSON.parse(localStorage.getItem('notre-petit-monde-souvenirs'))
       if (!Array.isArray(stored)) return souvenirs.album
+      const contentVersion = 'video-labels-2026-12-08-v1'
+      const versionKey = 'notre-petit-monde-content-version'
+      if (localStorage.getItem(versionKey) !== contentVersion) {
+        const defaultIds = new Set(souvenirs.album.map((item) => item.id))
+        const personalMemories = stored.filter((item) => !defaultIds.has(item.id) && ![1, 2, 'video-1'].includes(item.id))
+        localStorage.setItem(versionKey, contentVersion)
+        return [...souvenirs.album, ...personalMemories]
+      }
       const removedDefaultIds = new Set([1, 2, 'video-1'])
       const personalMemories = stored.filter((item) => !removedDefaultIds.has(item.id) && (item.photo || ![1, 2].includes(item.id)))
       const personalIds = new Set(personalMemories.map((item) => item.id))

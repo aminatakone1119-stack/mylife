@@ -19,10 +19,10 @@ export const souvenirs = {
     { id: 'photo-6', type: 'image', categorie: 'Nous deux', date: '', photo: '/photos/nous-portrait.jpeg', legende: 'Notre complicité', anecdote: 'Un souvenir de nous, côte à côte.' },
     { id: 'photo-7', type: 'image', categorie: 'Notre amour', date: '', photo: '/photos/notre-coeur.jpeg', legende: 'Notre petit cœur', anecdote: 'Deux mains, un cœur et toute une histoire à continuer d’écrire.' },
     { id: 'video-2', type: 'video', categorie: 'Nos vidéos', date: '', photo: '/videos/souvenir-video-2.mp4', legende: 'Un souvenir en mouvement', anecdote: 'Parce que certains souvenirs méritent d’être revécus encore et encore.' },
-    { id: 'video-3', type: 'video', categorie: 'Nos vidéos', date: '', photo: '/videos/souvenir-video-3.mp4', legende: 'Notre instant à nous', anecdote: 'Un petit morceau de notre histoire conservé ici.' },
-    { id: 'video-4', type: 'video', categorie: 'Nos vidéos', date: '', photo: '/videos/souvenir-video-4.mp4', legende: 'Un moment précieux', anecdote: 'Une autre page vivante de notre album.' },
-    { id: 'video-5', type: 'video', categorie: 'Nos vidéos', date: '', photo: '/videos/souvenir-video-5.mp4', legende: 'Des images de nous', anecdote: 'Un souvenir que le temps ne pourra pas effacer.' },
-    { id: 'video-6', type: 'video', categorie: 'Nos vidéos', date: '', photo: '/videos/souvenir-video-6.mp4', legende: 'Notre histoire en vidéo', anecdote: 'Un instant à garder près du cœur.' },
+    { id: 'video-3', type: 'video', categorie: 'Dady au quotidien', date: '', photo: '/videos/souvenir-video-3.mp4', legende: 'Le style de Dady', anecdote: 'Dady dehors, son maillot sur le dos et son sac à dos, avec cette allure tranquille que j’aime tant.' },
+    { id: 'video-4', type: 'video', categorie: 'Un sourire pour toi', date: '', photo: '/videos/souvenir-video-4.mp4', legende: 'Mon sourire en robe fleurie', anecdote: 'Un petit moment face à la caméra, vêtue de ma robe fleurie, avec un sourire spécialement pensé pour toi.' },
+    { id: 'video-5', type: 'video', categorie: 'Portrait de Dady', date: '', photo: '/videos/souvenir-video-5.mp4', legende: 'Dady devant le GMC', anecdote: 'Un portrait en noir et blanc de Dady, assis devant le véhicule, dans un style simple et plein de caractère.' },
+    { id: 'video-6', type: 'video', categorie: 'Sa passion pour le football', date: '', photo: '/videos/souvenir-video-6.mp4', legende: 'Dady sur le terrain', anecdote: 'Dady en pleine action sur le terrain, concentré et lancé dans sa course, vivant pleinement sa passion pour le football.' },
   ],
   poemes: [
     { titre: 'Le garçon assis à côté de moi', lignes: [
