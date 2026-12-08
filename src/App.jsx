@@ -222,7 +222,8 @@ function PasswordGate() {
 
   const enter = (event) => {
     event.preventDefault()
-    if (password === '28/12/2026') {
+    const normalizedPassword = password.replace(/\D/g, '')
+    if (normalizedPassword === '28122023') {
       sessionStorage.setItem('notre-petit-monde-unlocked', 'yes')
       setUnlocked(true); setError('')
     } else {
