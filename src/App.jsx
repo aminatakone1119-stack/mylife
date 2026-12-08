@@ -2,6 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { souvenirs } from './data/souvenirs.js'
 import SurprisesSection from './SurprisesSection.jsx'
 
+const assetPath = (path) => typeof path === 'string' && path.startsWith('/')
+  ? `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
+  : path
+
 const Icon = ({ children }) => <span aria-hidden="true">{children}</span>
 const navItems = [
   ['accueil', 'Accueil'], ['histoire', 'Notre histoire'], ['poemes', 'Mes poèmes'],
@@ -31,7 +35,7 @@ function Photo({ src, alt, className = '', label = 'Votre photo ici' }) {
   const [failed, setFailed] = useState(false)
   useEffect(() => setFailed(false), [src])
   if (!src || failed) return <div className={`photo-placeholder ${className}`} role="img" aria-label={alt}><span>♡</span><small>{label}</small></div>
-  return <img src={src} alt={alt} className={className} onError={() => setFailed(true)} />
+  return <img src={assetPath(src)} alt={alt} className={className} onError={() => setFailed(true)} />
 }
 
 function SectionTitle({ eyebrow, children }) {
@@ -57,7 +61,7 @@ function AlbumModal({ item, onClose }) {
   return <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
     <div className="paper-card modal-card" role="dialog" aria-modal="true" aria-labelledby="album-modal-title">
       <button ref={closeRef} className="close-button" onClick={onClose} aria-label="Fermer">×</button>
-      {item.type === 'video' && item.photo ? <video className="memory-media" controls src={item.photo} /> : <Photo src={item.photo} alt={item.legende} className="memory-media" />}
+      {item.type === 'video' && item.photo ? <video className="memory-media" controls src={assetPath(item.photo)} /> : <Photo src={item.photo} alt={item.legende} className="memory-media" />}
       <p className="memory-meta">{item.categorie}{item.date ? ` · ${item.date}` : ''}</p>
       <h3 id="album-modal-title" className="modal-title">{item.legende}</h3><p className="modal-copy">{item.anecdote}</p>
     </div>
@@ -78,8 +82,8 @@ function Hero({ dayCount }) {
         {opened && <div className="hero-note"><span>✦</span><p>{souvenirs.accueil.petitMot}</p></div>}
       </div>
       <div className="hero-visual" aria-label="Quelques souvenirs de nous">
-        <div className="hero-photo hero-photo-main"><img src="/photos/nous-ensemble.jpeg" alt="Nous deux, ensemble" /><span>Toi & moi</span></div>
-        <div className="hero-photo hero-photo-small"><img src="/photos/notre-coeur.jpeg" alt="Nos mains formant un cœur" /></div>
+        <div className="hero-photo hero-photo-main"><img src={assetPath('/photos/nous-ensemble.jpeg')} alt="Nous deux, ensemble" /><span>Toi & moi</span></div>
+        <div className="hero-photo hero-photo-small"><img src={assetPath('/photos/notre-coeur.jpeg')} alt="Nos mains formant un cœur" /></div>
         <div className="love-seal"><span>A</span><b>♥</b><span>K</span></div>
         <div className="date-card"><span>Depuis le 28 décembre 2023</span><strong>{dayCount.toLocaleString('fr-FR')}</strong><small>jours d’une histoire qui continue</small></div>
       </div>
@@ -188,7 +192,7 @@ function RomanticApp() {
           {showForm && <MemoryForm initial={editing} onSave={saveMemory} onCancel={() => { setShowForm(false); setEditing(null) }} />}
           <div className="album-grid">{memories.map((item, index) => <article key={item.id} className="polaroid memory-card">
             <button className="memory-open" onClick={() => setSelectedPhoto(item)} aria-label={`Ouvrir ${item.legende}`}>
-              {item.type === 'video' && item.photo ? <><video src={item.photo} className="album-photo" muted preload="metadata" /><span className="video-badge">▶ Vidéo</span></> : <Photo src={item.photo} alt={item.legende} className="album-photo" label={`Souvenir ${index + 1}`} />}
+              {item.type === 'video' && item.photo ? <><video src={assetPath(item.photo)} className="album-photo" muted preload="metadata" /><span className="video-badge">▶ Vidéo</span></> : <Photo src={item.photo} alt={item.legende} className="album-photo" label={`Souvenir ${index + 1}`} />}
               <span className="memory-meta">{item.categorie}{item.date ? ` · ${item.date}` : ''}</span><strong>{item.legende}</strong>
             </button>
             <div className="memory-actions"><button onClick={() => { setEditing(item); setShowForm(true); document.querySelector('#souvenirs')?.scrollIntoView() }}>Modifier</button><button onClick={() => deleteMemory(item.id)}>Supprimer</button></div>

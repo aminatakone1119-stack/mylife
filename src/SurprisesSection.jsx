@@ -1,5 +1,9 @@
 import { useState } from 'react'
 
+const assetPath = (path) => typeof path === 'string' && path.startsWith('/')
+  ? `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
+  : path
+
 const surpriseCards = [
   ['💌', 'Les enveloppes secrètes', 'Des mots à ouvrir au moment où tu en as besoin.'],
   ['♥', '10 raisons pour lesquelles je t’aime', 'Dix petits cœurs, dix vérités de mon cœur.'],
@@ -76,7 +80,7 @@ function Reasons() {
 function NearYou() {
   const [index, setIndex] = useState(-1)
   return <div className="near-you-card">
-    <img src="/illustrations/chapitre-fleuve.png" alt="Illustration romantique au bord du fleuve" />
+    <img src={assetPath('/illustrations/chapitre-fleuve.png')} alt="Illustration romantique au bord du fleuve" />
     <div>{index < 0 ? <p>Ferme les yeux un instant et imagine-moi près de toi…</p> : <p key={index} className="surprise-fade">{nearYou[index]}</p>}
       <div className="surprise-actions"><button className="primary-button" onClick={() => setIndex(index < nearYou.length - 1 ? index + 1 : 0)}>{index < 0 ? 'Découvrir ma pensée ♥' : index === nearYou.length - 1 ? 'Recommencer' : 'Pensée suivante'}</button>{index >= 0 && <button className="surprise-text-button" onClick={() => setIndex(-1)}>Recommencer</button>}</div>
     </div>
@@ -92,7 +96,7 @@ function HiddenGift() {
 }
 
 function SecretAlbum({ memories, onOpen }) {
-  return <div><div className="secret-album-grid">{memories.filter((item) => item.type === 'image').slice(0, 6).map((item) => <button key={item.id} onClick={() => onOpen(item)}><img src={item.photo} alt={item.legende} /><span>{item.legende}</span></button>)}</div>
+  return <div><div className="secret-album-grid">{memories.filter((item) => item.type === 'image').slice(0, 6).map((item) => <button key={item.id} onClick={() => onOpen(item)}><img src={assetPath(item.photo)} alt={item.legende} /><span>{item.legende}</span></button>)}</div>
     <article className="distance-note"><h4>Avant que les kilomètres ne nous séparent…</h4><p>Cette photo garde le souvenir de notre dernière rencontre avant ton voyage. Un moment que j’aurais aimé prolonger encore un peu.</p><p>Je savais que tu allais partir, mais je ne savais pas à quel point ta présence allait me manquer. La distance nous sépare, mais elle n’effacera jamais la beauté de ce moment.</p><p>À très bientôt, Dady. Je t’aime, Hayati. ❤️</p></article>
     <a className="primary-button" href="#souvenirs">Ajouter ou modifier les photos</a>
   </div>
@@ -115,7 +119,7 @@ function FutureLetter() {
 function FinalReveal() {
   const [visible, setVisible] = useState(0)
   const started = visible > 0, done = visible === finalSecret.length
-  return <div className="final-reveal"><img src="/illustrations/chapitre-rencontre.png" alt="Illustration de notre première rencontre" />{!started ? <div><h4>Le jour où je suis tombée amoureuse de toi</h4><button className="primary-button" onClick={() => setVisible(1)}>Découvrir un secret…</button></div> : <div className="final-secret-text">{finalSecret.slice(0, visible).map((text, index) => <p key={index} className="surprise-fade">{text}</p>)}{!done ? <button className="primary-button" onClick={() => setVisible(visible + 1)}>Continuer la révélation</button> : <><strong>FIN DE LA SURPRISE… MAIS PAS DE NOTRE HISTOIRE. ❤️</strong><button className="surprise-text-button" onClick={() => setVisible(0)}>Recommencer</button></>}</div>}</div>
+  return <div className="final-reveal"><img src={assetPath('/illustrations/chapitre-rencontre.png')} alt="Illustration de notre première rencontre" />{!started ? <div><h4>Le jour où je suis tombée amoureuse de toi</h4><button className="primary-button" onClick={() => setVisible(1)}>Découvrir un secret…</button></div> : <div className="final-secret-text">{finalSecret.slice(0, visible).map((text, index) => <p key={index} className="surprise-fade">{text}</p>)}{!done ? <button className="primary-button" onClick={() => setVisible(visible + 1)}>Continuer la révélation</button> : <><strong>FIN DE LA SURPRISE… MAIS PAS DE NOTRE HISTOIRE. ❤️</strong><button className="surprise-text-button" onClick={() => setVisible(0)}>Recommencer</button></>}</div>}</div>
 }
 
 export default function SurprisesSection({ memories, onOpenMemory }) {
